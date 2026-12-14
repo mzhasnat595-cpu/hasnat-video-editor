@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>HASNAT VIDEO EDITOR</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark">H</span><div><b>HASNAT</b><small>VIDEO EDITOR</small></div></div>
+    <span class="status">BETA</span>
+  </header>
+  <main>
+    <section class="preview-panel">
+      <div class="preview-head"><b>প্রিভিউ</b><span id="durationLabel">কোনো ভিডিও নেই</span></div>
+      <div class="stage" id="stage">
+        <video id="video" playsinline></video>
+        <canvas id="overlay"></canvas>
+        <div id="emptyState">ভিডিও যোগ করুন</div>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="secondary" disabled>▶ চালান</button>
+        <span id="timeLabel">00:00 / 00:00</span>
+        <button id="stopBtn" class="secondary" disabled>■ থামান</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>১. মিডিয়া</h2>
+      <label class="file-button">＋ ভিডিও নির্বাচন করুন<input id="videoInput" type="file" accept="video/*"></label>
+      <p class="hint">এই প্রাথমিক সংস্করণে একবারে একটি ভিডিও যোগ করা যাবে।</p>
+    </section>
+
+    <section class="panel">
+      <h2>২. ট্রিম</h2>
+      <div class="range-row"><label>শুরু</label><input id="startRange" type="range" min="0" max="100" value="0" disabled><output id="startOut">0.0s</output></div>
+      <div class="range-row"><label>শেষ</label><input id="endRange" type="range" min="0" max="100" value="100" disabled><output id="endOut">0.0s</output></div>
+      <p class="hint">ভিডিওর ২০ মিনিটের বেশি অংশ এই সংস্করণে গ্রহণ করা হবে না।</p>
+    </section>
+
+    <section class="panel">
+      <h2>৩. টেক্সট</h2>
+      <input id="textInput" type="text" maxlength="80" placeholder="ভিডিওর ওপর লেখা যোগ করুন">
+      <div class="two">
+        <select id="textPosition"><option value="top">উপরে</option><option value="center" selected>মাঝখানে</option><option value="bottom">নিচে</option></select>
+        <input id="textColor" type="color" value="#ffffff" aria-label="লেখার রং">
+      </div>
+      <p class="hint">টেক্সট প্রিভিউতে দেখা যাবে; Export-এর সময়ও যুক্ত হবে।</p>
+    </section>
+
+    <section class="panel">
+      <h2>৪. Export</h2>
+      <div class="two">
+        <label>রেজোলিউশন<select id="resolution"><option value="original">মূল রেজোলিউশন</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></label>
+        <label>ফরম্যাট<select id="format"><option value="webm">WebM (সমর্থিত হলে)</option></select></label>
+      </div>
+      <button id="exportBtn" class="primary" disabled>ভিডিও Export করুন</button>
+      <p id="exportStatus" class="hint">Export-এর সময় অ্যাপ খোলা রাখুন। বড় ভিডিওতে ফোনের ক্ষমতা অনুযায়ী সময় লাগবে।</p>
+    </section>
+    <footer>HASNAT VIDEO EDITOR · প্রাথমিক পরীক্ষামূলক সংস্করণ</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
