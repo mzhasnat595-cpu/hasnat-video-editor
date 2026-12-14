@@ -1,0 +1,8 @@
+{
+  "name": "HASNAT VIDEO EDITOR",
+  "short_name": "HASNAT EDITOR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0e10",
+  "theme_color": "#111214"
+}
